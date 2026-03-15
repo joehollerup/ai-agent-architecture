@@ -1,0 +1,201 @@
+export default function AIGrowthPodArchitectureDiagram() {
+  const Box = ({ title, subtitle, items, className = "" }) => (
+    <div className={`rounded-2xl border bg-white shadow-sm p-4 ${className}`}>
+      <div className="text-sm font-semibold tracking-wide text-slate-500 uppercase">{subtitle}</div>
+      <div className="mt-1 text-lg font-bold text-slate-900">{title}</div>
+      {items?.length ? (
+        <ul className="mt-3 space-y-1 text-sm text-slate-700">
+          {items.map((item) => (
+            <li key={item}>• {item}</li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
+  );
+
+  const ArrowDown = () => (
+    <div className="flex justify-center py-2 text-slate-400 text-2xl">↓</div>
+  );
+
+  const ArrowRight = () => (
+    <div className="hidden lg:flex items-center justify-center text-slate-400 text-2xl px-2">→</div>
+  );
+
+  return (
+    <div className="min-h-screen bg-slate-50 p-6 md:p-10">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-8">
+          <h1 className="text-3xl md:text-4xl font-bold text-slate-900">AI Growth Pod Architecture</h1>
+          <p className="mt-2 text-base text-slate-600 max-w-4xl">
+            A proposed operating system for AI-powered digital marketing delivery, combining client data,
+            internal agency knowledge, orchestration, specialist agents, human oversight, and a mission control layer.
+          </p>
+        </div>
+
+        <Box
+          subtitle="Layer 1"
+          title="Data & Knowledge Inputs"
+          items={[
+            "Client systems: GA4, CRM, ad platforms, website analytics, lifecycle/email data",
+            "Agency systems: playbooks, SOPs, templates, briefs, brand frameworks, historical wins/losses",
+            "Unstructured context: meeting transcripts, call notes, strategy docs, creative feedback, PM updates",
+            "Execution metadata: task status, deadlines, experiments, approvals, publish logs"
+          ]}
+        />
+
+        <ArrowDown />
+
+        <div className="grid gap-4 lg:grid-cols-[1fr_auto_1fr_auto_1fr] items-stretch">
+          <Box
+            subtitle="Layer 2A"
+            title="Data Foundation"
+            items={[
+              "Warehouse / lakehouse",
+              "Structured event data",
+              "Client-level schema",
+              "Performance history",
+              "Task + workflow state"
+            ]}
+          />
+          <ArrowRight />
+          <Box
+            subtitle="Layer 2B"
+            title="Knowledge & Retrieval"
+            items={[
+              "Vector database / RAG",
+              "Brand voice memory",
+              "Prompt templates",
+              "Channel-specific best practices",
+              "Client constraints + approvals"
+            ]}
+          />
+          <ArrowRight />
+          <Box
+            subtitle="Layer 2C"
+            title="Intelligence Services"
+            items={[
+              "Normalization + KPI calculations",
+              "Trend detection",
+              "Anomaly detection",
+              "Insight extraction",
+              "Experiment scoring"
+            ]}
+          />
+        </div>
+
+        <ArrowDown />
+
+        <div className="rounded-3xl border-2 border-indigo-200 bg-indigo-50 p-5 shadow-sm">
+          <div className="text-sm font-semibold tracking-wide text-indigo-600 uppercase">Layer 3</div>
+          <div className="mt-1 text-2xl font-bold text-slate-900">Main Orchestrator Agent</div>
+          <p className="mt-2 text-sm text-slate-700 max-w-5xl">
+            Acts as the strategist brain. Ingests business goals, live performance, and available context. Prioritizes work,
+            creates the marketing roadmap, delegates to specialist agents, requests human review where needed, and synthesizes outputs.
+          </p>
+          <div className="mt-4 grid gap-3 md:grid-cols-3 xl:grid-cols-6">
+            {[
+              "Goal intake",
+              "Priority setting",
+              "Task delegation",
+              "Cross-agent coordination",
+              "Human approval routing",
+              "Final synthesis"
+            ].map((item) => (
+              <div key={item} className="rounded-2xl bg-white px-4 py-3 text-sm font-medium text-slate-800 shadow-sm border">
+                {item}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <ArrowDown />
+
+        <div className="rounded-3xl border bg-white p-5 shadow-sm">
+          <div className="text-sm font-semibold tracking-wide text-slate-500 uppercase">Layer 4</div>
+          <div className="mt-1 text-2xl font-bold text-slate-900">Specialist Agent Team</div>
+          <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            <Box subtitle="Agent" title="Paid Media Agent" items={["Budget pacing", "Bid / audience ideas", "Campaign QA", "Optimization recommendations"]} />
+            <Box subtitle="Agent" title="Creative Strategy Agent" items={["Angle generation", "Creative fatigue detection", "Concept briefs", "Test planning"]} />
+            <Box subtitle="Agent" title="Copywriting Agent" items={["Ads", "Landing page copy", "Email copy", "Message testing"]} />
+            <Box subtitle="Agent" title="Landing Page / CRO Agent" items={["Wireframes", "Variant ideas", "UX recommendations", "Test hypotheses"]} />
+            <Box subtitle="Agent" title="Lifecycle / Email Agent" items={["Flows", "Segmentation ideas", "Offer sequencing", "Retention messaging"]} />
+            <Box subtitle="Agent" title="SEO / Content Agent" items={["Keyword clusters", "Content briefs", "On-page recommendations", "Internal linking ideas"]} />
+            <Box subtitle="Agent" title="Analytics Agent" items={["Root cause analysis", "Performance summaries", "Forecast inputs", "Insight validation"]} />
+            <Box subtitle="Agent" title="Reporting Agent" items={["Weekly summaries", "Client-ready updates", "QBR drafts", "Narrative synthesis"]} />
+          </div>
+        </div>
+
+        <ArrowDown />
+
+        <div className="grid gap-4 xl:grid-cols-3">
+          <Box
+            subtitle="Layer 5A"
+            title="Human Oversight"
+            items={[
+              "Account Manager: client communication, approvals, expectations",
+              "Strategist: reviews outputs, coaches agents, sets direction",
+              "SMEs as needed: legal, brand, creative director, channel leads"
+            ]}
+          />
+          <Box
+            subtitle="Layer 5B"
+            title="Workflow & Automation Engine"
+            items={[
+              "Triggers from data changes, deadlines, meetings, approvals",
+              "Task creation + status updates",
+              "Scheduling / retries / notifications",
+              "Audit trail for actions and prompts"
+            ]}
+          />
+          <Box
+            subtitle="Layer 5C"
+            title="Execution Connectors"
+            items={[
+              "Ad platforms",
+              "CRM / marketing automation",
+              "Project management tools",
+              "Design / page builders / docs / reporting outputs"
+            ]}
+          />
+        </div>
+
+        <ArrowDown />
+
+        <Box
+          subtitle="Layer 6"
+          title="Mission Control Dashboard"
+          items={[
+            "Performance health: CAC, CPL, ROAS, conversion rate, pipeline impact",
+            "Agent activity: what ran, what changed, what needs review",
+            "Project management: in progress, queued, blocked, due soon",
+            "Strategy roadmap: current priorities, experiments, next-best actions",
+            "Client communications: summaries, talking points, risks, wins"
+          ]}
+          className="border-2 border-emerald-200 bg-emerald-50"
+        />
+
+        <div className="mt-8 grid gap-4 lg:grid-cols-2">
+          <div className="rounded-2xl border bg-white p-5 shadow-sm">
+            <div className="text-lg font-bold text-slate-900">Recommended MVP Scope</div>
+            <ul className="mt-3 space-y-2 text-sm text-slate-700">
+              <li>• Start with one orchestrator + 4 specialist agents: Paid Media, Creative Strategy, Copy, Reporting</li>
+              <li>• Pilot on a small subset of lower-retainer clients</li>
+              <li>• Keep humans in approval loops for anything client-facing or performance-sensitive</li>
+              <li>• Build the dashboard around visibility, not just reporting</li>
+            </ul>
+          </div>
+          <div className="rounded-2xl border bg-white p-5 shadow-sm">
+            <div className="text-lg font-bold text-slate-900">Suggested Tech Categories</div>
+            <ul className="mt-3 space-y-2 text-sm text-slate-700">
+              <li>• LLMs: Claude + GPT mix</li>
+              <li>• Orchestration: LangGraph / similar agent runtime</li>
+              <li>• Data: warehouse + vector DB + file storage</li>
+              <li>• Workflow: n8n / Temporal / event-driven automations</li>
+              <li>• UI: React / Next.js mission control app</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
